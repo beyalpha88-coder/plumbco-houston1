@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plumbing Tips — Plumbco Houston | Home Maintenance Advice</title>
+  <meta name="description" content="Free plumbing tips from Plumbco Houston's expert plumbers — how to prevent frozen pipes, fix low water pressure, maintain water heaters, and more." />
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <style>
+    /* ── TIPS PAGE SPECIFIC ── */
+    .tips-section { background: var(--navy); }
+    .tips-container { max-width: 820px; margin: 0 auto; }
+    .tip-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .tip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      cursor: pointer;
+      transition: background var(--transition);
+      gap: 16px;
+    }
+    .tip-header:hover { background: rgba(255,255,255,0.05); }
+    .tip-header-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .tip-emoji {
+      width: 46px; height: 46px;
+      background: rgba(245,166,35,0.12);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .tip-header h3 { font-size: 1.05rem; color: var(--white); }
+    .tip-chevron {
+      color: var(--gold);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+    .tip-chevron svg { width: 20px; height: 20px; }
+    .tip-card.open .tip-chevron { transform: rotate(180deg); }
+    .tip-card.open .tip-header { background: rgba(255,255,255,0.04); }
+    .tip-body {
+      display: none;
+      padding: 0 28px 28px;
+      border-top: 1px solid var(--border);
+    }
+    .tip-body.open { display: block; }
+    .tip-body p {
+      font-size: 0.93rem;
+      color: var(--text-body);
+      line-height: 1.75;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    .tip-body ul {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tip-body ul li {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      padding-left: 20px;
+      position: relative;
+      line-height: 1.65;
+    }
+    .tip-body ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+    .tip-warning {
+      background: rgba(245,166,35,0.08);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+    .tip-warning strong { font-weight: 700; }
+
+    /* PRO TIP STRIP */
+    .pro-tip-strip {
+      background: var(--navy-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 0;
+    }
+    .pro-tip-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .pro-tip-icon {
+      width: 56px; height: 56px;
+      background: rgba(245,166,35,0.12);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .pro-tip-inner h3 { margin-bottom: 8px; }
+    .pro-tip-inner p { font-size: 0.95rem; color: var(--text-light); }
+
+    @media (max-width: 600px) {
+      .tip-header { padding: 18px 18px; }
+      .tip-body   { padding: 0 18px 20px; }
+      .tip-header h3 { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 2C8.48 2 4 6.48 4 12c0 3.87 2.08 7.26 5.2 9.1L8 26h16l-1.2-4.9C25.92 19.26 28 15.87 28 12 28 6.48 23.52 2 14 2z" fill="none" stroke="#F5A623" stroke-width="1.8"/>
+      <circle cx="14" cy="12" r="4" fill="#F5A623"/>
+      <path d="M11 22v2M17 22v2" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    Plumb<span>co</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="plumbing-tips.html" class="active">Plumbing Tips</a></li>
+    <li><a href="tel:7137217586" class="btn-nav">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+      (713) 721-7586
+    </a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="label">Pro Advice</span>
+    <h1>Plumbing Tips From<br/>Our Experts</h1>
+    <p>Preventive maintenance can save you thousands. Here are our top homeowner tips to keep your plumbing system running smoothly year-round.</p>
+  </div>
+</section>
+
+<!-- PRO TIP STRIP -->
+<div class="pro-tip-strip">
+  <div class="container">
+    <div class="pro-tip-inner fade-in">
+      <div class="pro-tip-icon">💡</div>
+      <div>
+        <h3>Addressing problems early saves money</h3>
+        <p>Regular plumbing maintenance helps prevent emergencies and extends the life of your fixtures and pipes. If any of these tips don't solve your issue — don't hesitate to call us at <a href="tel:7137217586" style="color:var(--gold); font-weight:600;">(713) 721-7586</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPS ACCORDION -->
+<section class="tips-section">
+  <div class="container">
+    <div class="tips-container">
+
+      <!-- TIP 1 -->
+      <div class="tip-card fade-in" id="tip-1">
+        <div class="tip-header" onclick="toggleTip('tip-1')">
+          <div class="tip-header-left">
+            <div class="tip-emoji">❄️</div>
+            <h3>Prevent Water Pipes From Freezing</h3>
+          </div>
+          <div class="tip-chevron"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></div>
+        </div>
+        <div class="tip-body" id="tip-1-body">
+          <p>Frozen pipes can cause serious water damage. Here's how to protect your home before a hard freeze:</p>
+          <ul>
+            <li>Locate your main water shutoff valve — knowing where it is can minimize damage from a burst pipe.</li>
+            <li>Remove, drain, and store outdoor hoses before a freeze.</li>
+            <li>Wrap or insulate pipes near outside walls, in the attic, or in other unheated areas.</li>
+            <li>Insulate both hot <em>and</em> cold waterlines in unheated areas — hot lines can freeze too if not in use.</li>
+            <li>Open kitchen and bathroom cabinet doors to allow warmer air to circulate around pipes.</li>
+            <li>If a hard freeze is predicted, let cold water drip from exposed-pipe faucets overnight.</li>
+            <li>If leaving town in winter, leave your heat on — set no lower than 55°F.</li>
+          </ul>
+          <p><strong style="color:var(--white)">To thaw frozen pipes:</strong> Use an electric heating pad, hair dryer, or warm towels wrapped around the pipe.</p>
+          <div class="tip-warning">
+            <strong>⚠️ Never use:</strong> Blowtorches, kerosene or propane burners, or any open flame devices on frozen pipes.
+          </div>
+        </div>
+      </div>
+
+      <!-- TIP 2 -->
+      <div class="tip-card fade-in fade-in-delay-1" id="tip-2">
+        <div class="tip-header" onclick="toggleTip('tip-2')">
+          <div class="tip-header-left">
+            <div class="tip-emoji">👃</div>
+            <h3>Sewer Gas Smell in Your Home</h3>
+          </div>
+          <div class="tip-chevron"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></div>
+        </div>
+        <div class="tip-body" id="tip-2-body">
+          <p>A bad odor near a shower or bathtub that hasn't been used in a while is often caused by a <strong style="color:var(--white)">"dry trap."</strong></p>
+          <p>The trap is a curved section of pipe that holds water to block sewer gases. If it dries out — due to infrequent use or evaporation — gases can enter your home.</p>
+          <ul>
+            <li>Simply run water in the unused fixture for 30–60 seconds to refill the trap.</li>
+            <li>If the odor persists after running water, or returns quickly, there may be a deeper issue.</li>
+          </ul>
+          <div class="tip-warning">
+            If running water doesn't solve it, <strong>call Plumbco</strong> — it could indicate a more serious venting or pipe issue.
+          </div>
+        </div>
+      </div>
+
+      <!-- TIP 3 -->
+      <div class="tip-card fade-in fade-in-delay-2" id="tip-3">
+        <div class="tip-header" onclick="toggleTip('tip-3')">
+          <div class="tip-header-left">
+            <div class="tip-emoji">🔥</div>
+            <h3>Water Heater Leaks & Maintenance</h3>
+          </div>
+          <div class="tip-chevron"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></div>
+        </div>
+        <div class="tip-body" id="tip-3-body">
+          <p>A water heater's typical lifespan is about <strong style="color:var(--white)">10 years</strong>. Here's what to know:</p>
+          <ul>
+            <li>If a leak comes from a <em>fitting</em> or connection, it can usually be repaired.</li>
+            <li>If the <em>tank itself</em> is leaking, replacement is the only option — a cracked or corroded tank cannot be patched.</li>
+            <li>Annual flushing of your water heater removes sediment buildup and extends its life significantly.</li>
+          </ul>
+          <div class="tip-warning">
+            Noticed a puddle under your water heater? <strong>Call Plumbco</strong> — we can diagnose it quickly and recommend the best solution.
+          </div>
+        </div>
+      </div>
+
+      <!-- TIP 4 -->
+      <div class="tip-card fade-in fade-in-delay-3" id="tip-4">
+        <div class="tip-header" onclick="toggleTip('tip-4')">
+          <div class="tip-header-left">
+            <div class="tip-emoji">❄️</div>
+            <h3>Air Conditioning Drain Maintenance</h3>
+          </div>
+          <div class="tip-chevron"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></div>
+        </div>
+        <div class="tip-body" id="tip-4-body">
+          <p>Houston's humidity makes A/C drain lines especially vulnerable to algae buildup, which can cause clogs and water damage.</p>
+          <ul>
+            <li>Pour one cup of bleach into your A/C primary drain line every few months.</li>
+            <li>This kills algae and keeps the line clear — preventing expensive water damage from backups.</li>
+            <li>If you notice water pooling near your air handler, your drain line may already be clogged.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TIP 5 -->
+      <div class="tip-card fade-in fade-in-delay-4" id="tip-5">
+        <div class="tip-header" onclick="toggleTip('tip-5')">
+          <div class="tip-header-left">
+            <div class="tip-emoji">🗑️</div>
+            <h3>Garbage Disposal Care</h3>
+          </div>
+          <div class="tip-chevron"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></div>
+        </div>
+        <div class="tip-body" id="tip-5-body">
+          <p>Your garbage disposal is one of the most abused fixtures in the kitchen. Here's how to keep it running well:</p>
+          <ul>
+            <li>Always use <strong style="color:var(--white)">cold water</strong> — not hot — when running the disposal. Let it run as long as the motor is running.</li>
+            <li>Do not use commercial drain products in your disposal.</li>
+            <li>Avoid overloading — feed food waste gradually.</li>
+          </ul>
+          <p><strong style="color:var(--white)">Items to never put in the disposal:</strong></p>
+          <ul>
+            <li>Corn husks, onion skins, celery, or fibrous vegetables</li>
+            <li>Fats, cooking oils, or grease</li>
+            <li>Coffee grounds</li>
+          </ul>
+          <p><strong style="color:var(--white)">To deodorize & sharpen blades:</strong></p>
+          <ul>
+            <li>Run ice cubes + lemon peel through the disposal — cleans, de-greases, and sharpens blades.</li>
+            <li>Put 3 ice cubes in and run for ~1 minute to keep blades sharp.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TIP 6 -->
+      <div class="tip-card fade-in fade-in-delay-5" id="tip-6">
+        <div class="tip-header" onclick="toggleTip('tip-6')">
+          <div class="tip-header-left">
+            <div class="tip-emoji">🚽</div>
+            <h3>Is Your Toilet's Flapper Leaking?</h3>
+          </div>
+          <div class="tip-chevron"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></div>
+        </div>
+        <div class="tip-body" id="tip-6-body">
+          <p>A faulty flapper can silently waste hundreds of gallons of water per day. Here's a simple test:</p>
+          <ul>
+            <li>Put 2–3 drops of food coloring into the toilet tank (not the bowl).</li>
+            <li>Wait 5 minutes <em>without flushing</em>.</li>
+            <li>If color appears in the bowl, your flapper is leaking and needs to be replaced.</li>
+          </ul>
+          <p>Flapper replacement is a quick, inexpensive fix — but if you'd prefer a pro, Plumbco can handle it fast.</p>
+        </div>
+      </div>
+
+      <!-- TIP 7 -->
+      <div class="tip-card fade-in fade-in-delay-6" id="tip-7">
+        <div class="tip-header" onclick="toggleTip('tip-7')">
+          <div class="tip-header-left">
+            <div class="tip-emoji">💧</div>
+            <h3>Fix Low Water Pressure Fast</h3>
+          </div>
+          <div class="tip-chevron"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></div>
+        </div>
+        <div class="tip-body" id="tip-7-body">
+          <p>Low water pressure at a single faucet is often a simple fix:</p>
+          <ul>
+            <li>Unscrew the <strong style="color:var(--white)">aerator</strong> from the tip of the faucet spout (it unscrews counterclockwise).</li>
+            <li>Clean any sediment or mineral deposits from the screen inside.</li>
+            <li>Rinse or soak in white vinegar, then reattach.</li>
+          </ul>
+          <p>If low pressure is throughout your whole home — not just one fixture — there may be a larger issue such as a pressure regulator failure or a hidden leak. Call Plumbco for a full diagnosis.</p>
+        </div>
+      </div>
+
+    </div><!-- /tips-container -->
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="container">
+    <div class="fade-in">
+      <h2>Problem Beyond the Tips?</h2>
+      <p>When DIY isn't enough, Plumbco's licensed plumbers are one call away.</p>
+      <a href="tel:7137217586" class="btn-primary">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+        Call (713) 721-7586
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2C8.48 2 4 6.48 4 12c0 3.87 2.08 7.26 5.2 9.1L8 26h16l-1.2-4.9C25.92 19.26 28 15.87 28 12 28 6.48 23.52 2 14 2z" fill="none" stroke="#F5A623" stroke-width="1.8"/><circle cx="14" cy="12" r="4" fill="#F5A623"/><path d="M11 22v2M17 22v2" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Plumb<span>co</span>
+        </a>
+        <p>A family-owned plumbing business serving the greater Metropolitan Houston Area since 1999.</p>
+        <p style="margin-top:12px; font-size:0.82rem;"><span style="color:var(--gold)">📍</span> Houston, Texas 77096</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="plumbing-tips.html">Plumbing Tips</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:7137217586">(713) 721-7586</a></li>
+          <li><a href="mailto:info@plumbcohouston.com">info@plumbcohouston.com</a></li>
+          <li><a href="https://www.plumbcohouston.com">www.plumbcohouston.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Plumbco Houston. All rights reserved.</p>
+      <div class="license-badge">MPL# <span>12248</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  function toggleNav() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+  function toggleTip(id) {
+    const card = document.getElementById(id);
+    const body = document.getElementById(id + '-body');
+    card.classList.toggle('open');
+    body.classList.toggle('open');
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

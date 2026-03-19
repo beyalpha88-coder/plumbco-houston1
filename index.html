@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plumbco Houston — Trusted Houston Plumbers Since 1999</title>
+  <meta name="description" content="Plumbco is Houston's premier family-owned plumbing company. Fully licensed, insured, and serving the greater Houston area for over 25 years. Call (713) 721-7586." />
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <style>
+    /* ── HOME-SPECIFIC ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      /* Image + overlay in ONE declaration — no flash, no filter timing race */
+      background:
+        linear-gradient(
+          105deg,
+          rgba(13,27,42,0.97) 0%,
+          rgba(13,27,42,0.92) 40%,
+          rgba(13,27,42,0.82) 70%,
+          rgba(13,27,42,0.78) 100%
+        ),
+        url('hero.png') center 30% / cover no-repeat;
+      background-color: var(--navy);
+    }
+    /* 2-column hero layout */
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: heroSlideIn 0.65s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    @keyframes heroSlideIn {
+      from { transform: translateY(22px); }
+      to   { transform: translateY(0); }
+    }
+
+    /* Floating right card */
+    .hero-card {
+      background: rgba(18,38,58,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .hero-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .hero-card-phone {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-card-phone svg { color: var(--gold); width: 22px; height: 22px; flex-shrink: 0; }
+    .hero-card-sub {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+    .hero-card-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 24px;
+    }
+    .hero-card-features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .hero-card-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+    .hero-card-feature-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .hero-card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+    .hero-card-btn:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245,166,35,0.4);
+    }
+    .hero-card-license {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+    .hero-card-license span { color: var(--gold); font-weight: 600; }
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card  { max-width: 460px; }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(245,166,35,0.12);
+      border: 1px solid rgba(245,166,35,0.3);
+      border-radius: 999px;
+      padding: 7px 18px;
+      margin-bottom: 28px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .hero-eyebrow svg { width: 14px; height: 14px; }
+    .hero h1 { margin-bottom: 24px; }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-light);
+      max-width: 540px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-stat { display: flex; flex-direction: column; gap: 4px; }
+    .hero-stat-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat-num span { color: var(--gold); }
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .hero-stat-divider {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+    }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--navy-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .trust-bar-inner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+    .trust-item svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
+
+    /* SERVICES GRID */
+    .services-section { background: var(--navy); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      transition: all var(--transition);
+      cursor: default;
+    }
+    .service-card:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(245,166,35,0.35);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    .service-icon {
+      width: 54px; height: 54px;
+      background: rgba(245,166,35,0.12);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .service-icon svg { width: 26px; height: 26px; color: var(--gold); }
+    .service-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+    .service-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.65; }
+
+    /* ABOUT */
+    .about-section {
+      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 100%);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .about-image-wrap img { border-radius: var(--radius-lg); }
+    .about-image-badge {
+      position: absolute;
+      bottom: 24px;
+      right: -20px;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .about-image-badge strong { font-size: 2rem; display: block; }
+    .about-content .label { display: block; margin-bottom: 14px; }
+    .about-content h2 { margin-bottom: 22px; }
+    .about-content > p { margin-bottom: 16px; font-size: 1rem; line-height: 1.75; }
+    .about-features {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .about-feature-icon {
+      width: 36px; height: 36px;
+      background: rgba(245,166,35,0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .about-feature-icon svg { width: 18px; height: 18px; color: var(--gold); }
+    .about-feature h4 { margin-bottom: 2px; }
+    .about-feature p { font-size: 0.85rem; color: var(--text-light); }
+
+    /* AWARDS */
+    .awards-section { background: var(--navy); }
+    .awards-intro {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .nextdoor-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(120,214,75,0.1);
+      border: 1px solid rgba(120,214,75,0.25);
+      border-radius: 999px;
+      padding: 8px 20px;
+      margin-bottom: 16px;
+    }
+    .nextdoor-dot {
+      width: 10px;
+      height: 10px;
+      background: #78D64B;
+      border-radius: 50%;
+    }
+    .nextdoor-label span {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #78D64B;
+    }
+    .awards-grid {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .award-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 24px 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      min-width: 110px;
+      transition: all var(--transition);
+    }
+    .award-badge:hover {
+      border-color: rgba(120,214,75,0.4);
+      transform: translateY(-4px);
+      background: rgba(120,214,75,0.06);
+    }
+    .award-year {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--text-light);
+      text-transform: uppercase;
+    }
+    .award-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2d8c4e, #78D64B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 0 20px rgba(120,214,75,0.25);
+    }
+    .award-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-light);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* REVIEWS */
+    .reviews-section {
+      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 100%);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .review-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+    .review-stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; }
+    .review-text {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+    }
+    .review-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .review-source { font-size: 0.75rem; color: var(--text-light); }
+
+    /* BRANDS */
+    .brands-section {
+      background: var(--navy-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 0;
+    }
+    .brands-label {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 32px;
+    }
+    .brands-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .brand-pill {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 28px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      transition: all var(--transition);
+    }
+    .brand-pill:hover {
+      color: var(--white);
+      border-color: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.07);
+    }
+
+    /* PHONE FLOAT */
+    .phone-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      display: none;
+    }
+    .phone-float a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 50%;
+      box-shadow: 0 6px 24px rgba(245,166,35,0.5);
+      animation: pulse-ring 2s ease-out infinite;
+    }
+    .phone-float svg { width: 26px; height: 26px; }
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(245,166,35,0.5); }
+      70%  { box-shadow: 0 0 0 16px rgba(245,166,35,0); }
+      100% { box-shadow: 0 0 0 0 rgba(245,166,35,0); }
+    }
+
+    @media (max-width: 768px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .reviews-grid  { grid-template-columns: 1fr; }
+      .about-grid    { grid-template-columns: 1fr; gap: 40px; }
+      .about-image-badge { right: 16px; }
+      .hero-stats    { gap: 24px; }
+      .phone-float   { display: block; }
+    }
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .trust-bar-inner { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 2C8.48 2 4 6.48 4 12c0 3.87 2.08 7.26 5.2 9.1L8 26h16l-1.2-4.9C25.92 19.26 28 15.87 28 12 28 6.48 23.52 2 14 2z" fill="none" stroke="#F5A623" stroke-width="1.8"/>
+      <circle cx="14" cy="12" r="4" fill="#F5A623"/>
+      <path d="M11 22v2M17 22v2" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    Plumb<span>co</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="plumbing-tips.html">Plumbing Tips</a></li>
+    <li><a href="tel:7137217586" class="btn-nav" style="padding:10px 16px; font-size:0.85rem;">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+      Call Now
+    </a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- LEFT: Text Content -->
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <svg viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="7" r="7"/></svg>
+          Serving Houston, Texas Since 1999
+        </div>
+        <h1>Houston's Most<br/>Trusted <em>Plumbers</em></h1>
+        <p class="hero-sub">Fast, friendly, and fully licensed. Plumbco has been solving Houston's plumbing problems for over 25 years — residential and light commercial, no job too big or small.</p>
+        <div class="hero-actions">
+          <a href="tel:7137217586" class="btn-primary">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+            Call (713) 721-7586
+          </a>
+          <a href="services.html" class="btn-secondary">
+            View Services
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">25<span>+</span></div>
+            <div class="hero-stat-label">Years Experience</div>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">6<span>x</span></div>
+            <div class="hero-stat-label">Nextdoor Fave</div>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">100<span>%</span></div>
+            <div class="hero-stat-label">Licensed & Insured</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Floating Contact Card -->
+      <div class="hero-card">
+        <div class="hero-card-title">📞 Contact Us Now</div>
+        <div class="hero-card-phone">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+          (713) 721-7586
+        </div>
+        <div class="hero-card-sub">Available Mon–Sat · Live phone personnel</div>
+        <div class="hero-card-divider"></div>
+        <div class="hero-card-features">
+          <div class="hero-card-feature">
+            <div class="hero-card-feature-dot"></div>
+            Same-day service available
+          </div>
+          <div class="hero-card-feature">
+            <div class="hero-card-feature-dot"></div>
+            Fully licensed & insured (MPL# 12248)
+          </div>
+          <div class="hero-card-feature">
+            <div class="hero-card-feature-dot"></div>
+            Fair, transparent pricing — no surprises
+          </div>
+          <div class="hero-card-feature">
+            <div class="hero-card-feature-dot"></div>
+            Residential & light commercial
+          </div>
+          <div class="hero-card-feature">
+            <div class="hero-card-feature-dot"></div>
+            6× Nextdoor Neighborhood Fave
+          </div>
+        </div>
+        <a href="tel:7137217586" class="hero-card-btn">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+          Call Now — We Answer!
+        </a>
+        <div class="hero-card-license">Licensed · Insured · <span>Family-Owned Since 1999</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Fully Licensed & Insured
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Same-Day Service Available
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Competitive & Transparent Pricing
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Family-Owned Since 1999
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">What We Do</span>
+      <h2>Complete Plumbing Solutions</h2>
+      <div class="divider"></div>
+      <p>From leaky faucets to full sewer replacements, Plumbco handles it all — fast, professionally, and at a fair price.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in fade-in-delay-1">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 015 5v3H7V7a5 5 0 015-5z"/><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M8 20v2M16 20v2"/></svg></div>
+        <h3>Toilets & Faucets</h3>
+        <p>Installation, repair, and replacement of toilets, faucets, and fixtures using trusted brands like TOTO and Moen.</p>
+      </div>
+      <div class="service-card fade-in fade-in-delay-2">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
+        <h3>Water Heaters</h3>
+        <p>Traditional and tankless water heater installation, repair, and maintenance — specializing in Noritz and Navien tankless units.</p>
+      </div>
+      <div class="service-card fade-in fade-in-delay-3">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="6"/></svg></div>
+        <h3>Drain Cleaning</h3>
+        <p>Clearing drain stoppages, detecting line breaks via video camera technology, and restoring proper flow.</p>
+      </div>
+      <div class="service-card fade-in fade-in-delay-4">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18"/><path d="M5 5l14 14M19 5L5 19"/></svg></div>
+        <h3>Gas Lines</h3>
+        <p>Safe gas line installation, inspection, and repair by our fully qualified and licensed professionals.</p>
+      </div>
+      <div class="service-card fade-in fade-in-delay-5">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div>
+        <h3>Sewer Lines</h3>
+        <p>Sewer line inspection, repairs, and replacements. We obtain all required city permits on your behalf.</p>
+      </div>
+      <div class="service-card fade-in fade-in-delay-6">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+        <h3>Appliance Hookups</h3>
+        <p>Washing machine, dryer, and dishwasher hookups — properly connected, leak-free, and code compliant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap fade-in">
+        <img src="hero.png" alt="Plumbco professional plumber at work" style="width:100%; height:460px; object-fit:cover;" />
+        <div class="about-image-badge">
+          <strong>25+</strong>
+          Years Serving<br/>Houston
+        </div>
+      </div>
+      <div class="about-content fade-in fade-in-delay-2">
+        <span class="label">Our Story</span>
+        <h2>A Family Built on Houston's Trust</h2>
+        <p>Our family has been providing plumbing services throughout the Houston area for over 25 years. When you choose Plumbco, you're assured of top-quality work performed by fully qualified, insured, and licensed plumbers — not subcontractors.</p>
+        <p>We serve residential and light commercial clients across the greater Metropolitan Houston Area, and we take pride in fast, friendly service, transparent pricing, and high-quality plumbing products.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+            </div>
+            <div>
+              <h4>Live Phone Personnel</h4>
+              <p>Real people answer your call — no voicemail maze, no runaround.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            </div>
+            <div>
+              <h4>Fully Licensed & Insured</h4>
+              <p>MPL# 12248 — every job done right, properly permitted when required.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <div>
+              <h4>6x Nextdoor Neighborhood Fave</h4>
+              <p>Voted Houston's favorite plumber by neighbors — six years running.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="awards-section">
+  <div class="container">
+    <div class="awards-intro fade-in">
+      <div class="nextdoor-label">
+        <div class="nextdoor-dot"></div>
+        <span>Nextdoor Neighborhood Fave</span>
+      </div>
+      <h2>Voted Houston's Favorite — 6 Years Running</h2>
+      <div class="divider"></div>
+      <p style="max-width:500px; margin:16px auto 0; color:var(--text-light);">Our neighbors know us best. Plumbco has earned the Nextdoor Neighborhood Fave award every year since 2018.</p>
+    </div>
+    <div class="awards-grid fade-in fade-in-delay-2">
+      <div class="award-badge">
+        <div class="award-year">2024</div>
+        <div class="award-icon">🏆</div>
+        <div class="award-title">Neighborhood<br/>Fave</div>
+      </div>
+      <div class="award-badge">
+        <div class="award-year">2023</div>
+        <div class="award-icon">🏆</div>
+        <div class="award-title">Neighborhood<br/>Fave</div>
+      </div>
+      <div class="award-badge">
+        <div class="award-year">2022</div>
+        <div class="award-icon">🏆</div>
+        <div class="award-title">Neighborhood<br/>Fave</div>
+      </div>
+      <div class="award-badge">
+        <div class="award-year">2021</div>
+        <div class="award-icon">🏆</div>
+        <div class="award-title">Neighborhood<br/>Fave</div>
+      </div>
+      <div class="award-badge">
+        <div class="award-year">2019</div>
+        <div class="award-icon">🏆</div>
+        <div class="award-title">Neighborhood<br/>Fave</div>
+      </div>
+      <div class="award-badge">
+        <div class="award-year">2018</div>
+        <div class="award-icon">🏆</div>
+        <div class="award-title">Neighborhood<br/>Fave</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">Customer Reviews</span>
+      <h2>What Houston's Homeowners Say</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in fade-in-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Plumbco came out the same day I called. The plumber was on time, professional, and fixed our water heater leak in under two hours. Fair price, great work. Will absolutely use them again."</p>
+        <div class="review-author">
+          <div class="review-avatar">SM</div>
+          <div>
+            <div class="review-name">Sandra M.</div>
+            <div class="review-source">Southwest Houston</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in fade-in-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I've been using Plumbco for years. Family-owned and it shows — they treat your home with respect. Installed a new Noritz tankless unit and it's been flawless. Highly recommend!"</p>
+        <div class="review-author">
+          <div class="review-avatar">TR</div>
+          <div>
+            <div class="review-name">Tom R.</div>
+            <div class="review-source">Meyerland Area</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in fade-in-delay-3">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Had a sewer line issue and they came out quickly, ran a camera, and explained everything clearly. Got all the permits handled. Honest, experienced, and reasonably priced. 5 stars!"</p>
+        <div class="review-author">
+          <div class="review-avatar">JL</div>
+          <div>
+            <div class="review-name">Jennifer L.</div>
+            <div class="review-source">Bellaire, TX</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED BRANDS -->
+<div class="brands-section">
+  <div class="container">
+    <p class="brands-label">Trusted Brands We Install & Service</p>
+    <div class="brands-row">
+      <div class="brand-pill">TOTO</div>
+      <div class="brand-pill">Noritz</div>
+      <div class="brand-pill">Navien</div>
+      <div class="brand-pill">Moen</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="container">
+    <div class="fade-in">
+      <h2>Plumbing Emergency?<br/>We Answer The Phone.</h2>
+      <p>Don't wait — call us now for fast, professional service across Houston.</p>
+      <a href="tel:7137217586" class="btn-primary">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+        Call (713) 721-7586
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2C8.48 2 4 6.48 4 12c0 3.87 2.08 7.26 5.2 9.1L8 26h16l-1.2-4.9C25.92 19.26 28 15.87 28 12 28 6.48 23.52 2 14 2z" fill="none" stroke="#F5A623" stroke-width="1.8"/><circle cx="14" cy="12" r="4" fill="#F5A623"/><path d="M11 22v2M17 22v2" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Plumb<span>co</span>
+        </a>
+        <p>A family-owned plumbing business serving the greater Metropolitan Houston Area since 1999.</p>
+        <p style="margin-top:12px; font-size:0.82rem;"><span style="color:var(--gold)">📍</span> Houston, Texas 77096</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="plumbing-tips.html">Plumbing Tips</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:7137217586">(713) 721-7586</a></li>
+          <li><a href="mailto:info@plumbcohouston.com">info@plumbcohouston.com</a></li>
+          <li><a href="https://www.plumbcohouston.com">www.plumbcohouston.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Plumbco Houston. All rights reserved.</p>
+      <div class="license-badge">MPL# <span>12248</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING PHONE BUTTON (mobile) -->
+<div class="phone-float">
+  <a href="tel:7137217586" aria-label="Call Plumbco">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+  </a>
+</div>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile nav toggle
+  function toggleNav() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
