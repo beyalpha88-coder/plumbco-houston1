@@ -381,6 +381,13 @@
   function toggleNav() {
     document.getElementById('nav-links').classList.toggle('open');
   }
+  document.addEventListener('click', function(e) {
+    const nav = document.getElementById('nav-links');
+    const hamburger = document.getElementById('hamburger');
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !hamburger.contains(e.target)) {
+      nav.classList.remove('open');
+    }
+  });
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
